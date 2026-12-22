@@ -1,0 +1,19 @@
+services:
+  github-runner:
+    image: myoung34/github-runner:latest
+    container_name: quickbite-restaurant-runner
+    restart: unless-stopped
+    environment:
+      REPO_URL: ${REPO_URL}
+      ACCESS_TOKEN: ${ACCESS_TOKEN}
+      RUNNER_NAME: quickbite-restaurant-runner
+      RUNNER_WORKDIR: /tmp/runner/work
+      LABELS: quickbite-runner,restaurant-service
+    volumes:
+      # Mount Docker socket so jobs running on this runner can invoke Docker on the host
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Persist/mount temporary working directory for builds
+      - runner-work:/tmp/runner/work
+
+volumes:
+  runner-work:
